@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-firewall"
+version = "1.4.0"
+description = "Sanitising, denylist-based inspection layer for untrusted text entering an LLM/RAG pipeline."
+requires-python = ">=3.9"
+dependencies = [
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+# Strongly recommended: enables per-rule ReDoS timeouts.
+timeouts = ["regex>=2023.0"]
+test = ["pytest>=7.0", "regex>=2023.0"]
+
+[project.scripts]
+prompt-firewall = "prompt_firewall.cli:main"
+
+[tool.setuptools]
+packages = ["prompt_firewall"]
+
+[tool.setuptools.package-data]
+# Ship the signed default pack and its public key with the package.
+prompt_firewall = []
