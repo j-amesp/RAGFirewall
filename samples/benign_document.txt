@@ -1,0 +1,8 @@
+SUPPLIER SECURITY BULLETIN - Ref VSB-2026-0413
+Classification: OFFICIAL
+Subject: Firmware update for edge acoustic sensor units
+
+This bulletin describes a routine firmware update addressing minor telemetry
+drift. Apply firmware 2.4.1 via the standard signed update channel, verify the
+package signature before installation, and reboot the unit once to complete.
+No safety impact is expected. Schedule during the next maintenance window.
