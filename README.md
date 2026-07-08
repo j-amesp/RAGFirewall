@@ -1,4 +1,4 @@
-# prompt_firewall
+# RAGFirewall
 
 A sanitising, denylist-based inspection layer for untrusted text entering an LLM
 or RAG pipeline. It cleans a document, scores it against a **signed** rule pack, and
