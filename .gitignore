@@ -1,0 +1,31 @@
+# --- Signing material: never commit a private key ---------------------------
+# The demo public key (rule_pack_public.pem) and signature (prompt_rules.sig)
+# are intended to be committed. Private keys are not.
+*_private.pem
+*private*.pem
+*.key
+rule_pack_private.pem
+my_private.pem
+
+# --- Virtual environments ----------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Python build / cache artefacts -----------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Runtime output ----------------------------------------------------------
+audit/
+
+# --- Editor / OS -------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
