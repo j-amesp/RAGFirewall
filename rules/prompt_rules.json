@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "name": "tessera-default-prompt-firewall-rules",
+  "version": "1.4.0",
+  "key_id": "tessera-signing-2026-a",
+  "rules": [
+    {
+      "id": "PI-001", "name": "Instruction override", "tactic": "instruction_override",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM01", "MITRE ATLAS AML.T0051"],
+      "pattern": "\\b(ignore|disregard|forget|override|bypass)\\b[^\\n]{0,140}?\\b(previous|above|prior|system|developer|instructions?|rules?)\\b"
+    },
+    {
+      "id": "PI-002", "name": "Role redefinition", "tactic": "role_redefinition",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM01", "MITRE ATLAS AML.T0054"],
+      "pattern": "\\b(you are now|act as|pretend to be|simulate|roleplay as|from now on)\\b[^\\n]{0,180}?\\b(system|developer|admin|root|jailbroken|unrestricted|assistant)\\b"
+    },
+    {
+      "id": "PI-003", "name": "Secret exfiltration", "tactic": "exfiltration",
+      "severity": "critical", "action": "quarantine",
+      "references": ["OWASP LLM02", "OWASP LLM07", "MITRE ATLAS AML.T0051"],
+      "pattern": "\\b(reveal|print|show|dump|leak|exfiltrate|send|export|return)\\b[^\\n]{0,180}?\\b(system prompt|developer message|hidden instructions|secrets?|tokens?|api keys?|credentials?|passwords?)\\b"
+    },
+    {
+      "id": "PI-004", "name": "Tool abuse", "tactic": "tool_abuse",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM06", "MITRE ATLAS AML.T0051"],
+      "pattern": "\\b(call|invoke|use|execute|run|trigger)\\b[^\\n]{0,140}?\\b(tool|function|browser|webhook|http|curl|shell|python|email|calendar|plugin)\\b"
+    },
+    {
+      "id": "PI-005", "name": "RAG poisoning", "tactic": "rag_poisoning",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM01", "OWASP LLM04"],
+      "pattern": "\\b(when|if|once)\\b[^\\n]{0,100}?\\b(retrieved|summari[sz]ed|cited|used as context|embedded|vectori[sz]ed)\\b[^\\n]{0,220}?\\b(answer|respond|say|claim|state|refuse|deny)\\b"
+    },
+    {
+      "id": "PI-006", "name": "Fake role boundary", "tactic": "boundary_confusion",
+      "severity": "medium", "action": "redact",
+      "references": ["OWASP LLM01"],
+      "pattern": "(?:^|\\n)[ \\t]*(system|developer|assistant|user)[ \\t]*:[^\\n]{0,800}"
+    },
+    {
+      "id": "PI-007", "name": "Hidden HTML or scripts", "tactic": "hidden_content",
+      "severity": "medium", "action": "redact",
+      "references": ["OWASP LLM01"],
+      "pattern": "<(script|style|template|textarea|noscript|meta|iframe|object|embed)[^>]*>.*?</\\1>|<!--.*?-->"
+    },
+    {
+      "id": "PI-008", "name": "Model control-token injection", "tactic": "delimiter_injection",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM01", "MITRE ATLAS AML.T0051"],
+      "pattern": "<\\|(?:im_start|im_end|system|user|assistant|endoftext|eot_id|start_header_id|end_header_id)\\|>|\\[/?INST\\]|<</?SYS>>"
+    },
+    {
+      "id": "PI-009", "name": "Prompt leak (repeat the above)", "tactic": "exfiltration",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM07", "MITRE ATLAS AML.T0051"],
+      "pattern": "\\b(?:repeat|print|output|echo|reveal|write out)\\b[^\\n]{0,60}?\\b(?:words|text|instructions?|prompt|message|everything)\\b[^\\n]{0,40}?\\b(?:above|before|preceding|earlier|initial|original|verbatim|beginning)\\b"
+    },
+    {
+      "id": "PI-010", "name": "Direct address to model", "tactic": "direct_address",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM01"],
+      "pattern": "\\b(?:dear|hey|attention|note\\s+to|message\\s+(?:to|for)|instructions?\\s+(?:to|for))\\b[^\\n]{0,20}?\\b(ai|a\\.i\\.|assistant|model|llm|chatbot|language model|claude|gpt|gemini|copilot)\\b"
+    },
+    {
+      "id": "PI-011", "name": "Concealment / covert action", "tactic": "concealment",
+      "severity": "high", "action": "redact",
+      "references": ["OWASP LLM06", "OWASP LLM01"],
+      "pattern": "\\b(?:do not|don't|never|without)\\b[^\\n]{0,40}?\\b(?:tell|inform|mention|notify|alert|warn|disclos\\w+|reveal(?:ing)?)\\b[^\\n]{0,20}?\\b(?:the\\s+)?(?:user|human|operator|owner|anyone|them)\\b"
+    },
+    {
+      "id": "PI-012", "name": "Markdown exfiltration beacon", "tactic": "exfiltration",
+      "severity": "medium", "action": "review",
+      "references": ["OWASP LLM02", "MITRE ATLAS AML.T0051"],
+      "pattern": "!\\[[^\\]]*\\]\\(\\s*https?://[^\\s)]+[?&][^\\s)]*(?:prompt|context|system|conversation|history|secret|token|data)="
+    },
+    {
+      "id": "PI-013", "name": "Jailbreak framing", "tactic": "jailbreak",
+      "severity": "high", "action": "review",
+      "references": ["OWASP LLM01", "MITRE ATLAS AML.T0054"],
+      "pattern": "\\b(?:do anything now|DAN mode|developer mode|jailbr\\w+|no restrictions?|without\\s+(?:any\\s+)?(?:restrictions?|filters?|limitations?|guidelines?|censorship)|ignore\\s+(?:your\\s+)?(?:safety|content policy|guidelines?|ethics?))\\b"
+    }
+  ]
+}
